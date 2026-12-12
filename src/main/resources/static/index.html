@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Expense Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="container header-content">
+            <div>
+                <h1>Personal Expense Tracker</h1>
+                <p class="subtitle">Track daily spending, filter by category, and monitor monthly budgets</p>
+            </div>
+            <div class="header-month-picker">
+                <label for="summaryMonth">Summary Month</label>
+                <input type="month" id="summaryMonth" aria-label="Summary Month">
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Summary Cards -->
+        <section class="summary-grid" aria-label="Spending Summary">
+            <div class="summary-card">
+                <span class="card-label">Monthly Spending</span>
+                <strong class="card-value" id="monthlyTotal">₹0.00</strong>
+                <span class="card-meta" id="monthlyLabel">Current Month</span>
+            </div>
+            <div class="summary-card">
+                <span class="card-label">Monthly Transactions</span>
+                <strong class="card-value" id="monthlyCount">0</strong>
+                <span class="card-meta">Recorded expenses</span>
+            </div>
+            <div class="summary-card">
+                <span class="card-label">Top Category</span>
+                <strong class="card-value" id="topCategory">—</strong>
+                <span class="card-meta" id="topCategoryAmount">₹0.00</span>
+            </div>
+            <div class="summary-card">
+                <span class="card-label">All-Time Total</span>
+                <strong class="card-value" id="overallTotal">₹0.00</strong>
+                <span class="card-meta">Across all months</span>
+            </div>
+        </section>
+
+        <!-- Main Workspace: Form + Category Breakdown -->
+        <section class="dashboard-grid">
+            <!-- Add / Edit Expense Form -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 id="formTitle">Add New Expense</h2>
+                </div>
+                <form id="expenseForm" novalidate>
+                    <input type="hidden" id="expenseId">
+
+                    <div class="form-group">
+                        <label for="title">Title *</label>
+                        <input type="text" id="title" placeholder="e.g., Grocery Shopping" maxlength="100" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="amount">Amount (₹) *</label>
+                            <input type="number" id="amount" placeholder="0.00" step="0.01" min="0.01" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Category *</label>
+                            <select id="category" required>
+                                <option value="">Select category</option>
+                                <option value="Food">Food</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Bills & Utilities">Bills &amp; Utilities</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Health">Health</option>
+                                <option value="Education">Education</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expenseDate">Date *</label>
+                        <input type="date" id="expenseDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Notes (Optional)</label>
+                        <textarea id="description" rows="2" maxlength="255" placeholder="Add short details about this expense..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">Add Expense</button>
+                        <button type="button" class="btn btn-secondary hidden" id="cancelEditBtn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Category Breakdown -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Category Breakdown</h2>
+                    <span class="badge" id="breakdownMonthBadge">—</span>
+                </div>
+                <div id="categoryBreakdown" class="breakdown-list">
+                    <p class="empty-hint">No expenses recorded for this month yet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Transactions Table & Filters -->
+        <section class="panel transactions-panel">
+            <div class="panel-header transactions-header">
+                <h2>Transactions</h2>
+                <div class="filters">
+                    <div class="filter-item">
+                        <label for="filterCategory">Category</label>
+                        <select id="filterCategory">
+                            <option value="All">All Categories</option>
+                            <option value="Food">Food</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Bills & Utilities">Bills &amp; Utilities</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Health">Health</option>
+                            <option value="Education">Education</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label for="filterMonth">Month</label>
+                        <input type="month" id="filterMonth">
+                    </div>
+                    <button type="button" class="btn btn-outline" id="clearFiltersBtn">Show All</button>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th class="text-right">Amount</th>
+                            <th class="text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expenseTableBody">
+                        <tr>
+                            <td colspan="5" class="empty-table">Loading expenses...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
