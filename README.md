@@ -40,19 +40,10 @@ An entry-level Java Full Stack web application built with **Java, Spring Boot, S
 
 ### Option 1: Run with MySQL (Default)
 1. Ensure MySQL is running on `localhost:3306`.
-2. Provide your MySQL credentials via environment variables (recommended so you never commit passwords):
-   ```powershell
-   $env:DB_USERNAME="root"
-   $env:DB_PASSWORD="your_mysql_password"
-   .\mvnw.cmd spring-boot:run
-   ```
-   *(Or create a gitignored `src/main/resources/application-local.properties` and run with `-Dspring-boot.run.profiles=local`.)*
+
 3. Open your browser at: **http://localhost:8081**
 
-### Option 2: Instant Demo Without MySQL (H2 In-Memory DB)
-```powershell
-.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=h2"
-```
+
 
 ## REST API Endpoints
 | Method | Endpoint | Description |
